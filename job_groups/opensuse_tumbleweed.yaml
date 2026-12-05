@@ -72,6 +72,7 @@
 
 .aeon: &aeon
   NUMDISKS: "2"
+  YAML_SCHEDULE: schedule/aeon/aeon_tests.yaml
 
 defaults:
   x86_64:
@@ -2688,7 +2689,15 @@ scenarios:
           description: A virtulization test running on baremetal with Agama installation
           machine: 64bit-ipmi
     aeon-*-Installer-x86_64:
-      - aeon_tests:
+      - aeon_encryption_mode_low:
+          testsuite: aeon_tests
           machine: uefi
           settings:
             <<: *aeon
+            AEON_ENCRYPTION_MODE: low
+      - aeon_encryption_mode_medium:
+          testsuite: aeon_tests
+          machine: uefi
+          settings:
+            <<: *aeon
+            AEON_ENCRYPTION_MODE: medium
