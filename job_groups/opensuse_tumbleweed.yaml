@@ -2699,9 +2699,3 @@ scenarios:
           settings:
             <<: *aeon
             AEON_ENCRYPTION_MODE: medium
-      - aeon_encryption_mode_high:
-          machine: uefi
-          settings:
-            <<: *aeon
-            AEON_ENCRYPTION_MODE: high
-            FIDO2: '1'
