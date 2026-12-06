@@ -19,6 +19,8 @@ on: [push, pull_request_target]
 # This workflow never executes code checked out from the PR (only lints/inspects it
 # as data with yamllint/tool.py from the trusted master branch), so it remains safe
 # to keep using pull_request_target with elevated secrets.
+
+permissions: {}
 jobs:
   static-check:
     runs-on: ubuntu-latest 
