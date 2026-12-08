@@ -15,8 +15,6 @@
 68: opensuse_tumbleweed_wsl
 75: opensuse_tumbleweed_legacy_x86
 85: kiwi_images
-86: sles_12_sp3_powerpc
-87: sles_15_powerpc
 93: autofs
 107: support_images
 125: opensuse_tumbleweed_riscv64
