@@ -1006,6 +1006,12 @@ scenarios:
             <<: *bci
             BCI_IMAGE_MARKER: kea_latest
             BCI_TEST_ENVS: all,metadata,kea
+      - bci_postfix_podman:
+          testsuite: null
+          settings:
+            <<: *bci
+            BCI_IMAGE_MARKER: postfix_latest
+            BCI_TEST_ENVS: all,metadata,postfix
       - bci_stunnel_podman:
           testsuite: null
           settings:
