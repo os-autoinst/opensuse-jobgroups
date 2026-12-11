@@ -19,9 +19,40 @@
   WIN_VERSION: "%VERSION%"
   YAML_SCHEDULE: "schedule/wsl/install/create_windows_image.yaml"
 
+# Windows 11 on aarch64: the installation image and the virtio-win ISO are
+# attached as USB mass storage, the system disk is NVMe and the serial port of
+# the test is a virtio-serial port (see windowsbasetest in the test
+# distribution).
+.aarch64_settings: &aarch64_settings
+  HDDSIZEGB: "80"
+  HDDMODEL: "nvme"
+  ISO: "Windows11_Client_arm64_en-us_26300_9457.iso"
+  ISO_1: "virtio-win-0.1.266.iso"
+  PUBLISH_HDD_1: "%DISTRI%-%VERSION%-aarch64-%BUILD%@win11_uefi_aarch64.qcow2"
+  HDD_2: "autounattend_ARM64.raw"
+  HDDMODEL_2: "usb-storage,removable=true"
+  NUMDISKS: "2"
+  QEMURAM: "4096"
+  QEMUCPUS: "2"
+  QEMU_VIDEO_DEVICE: "ramfb"
+  QEMU_APPEND: >-
+    -drive file=%ISO%,readonly=on,media=cdrom,if=none,id=inst
+    -device usb-storage,drive=inst
+    -drive file=%ISO_1%,readonly=on,media=cdrom,if=none,id=virtio
+    -device usb-storage,drive=virtio
+    -device virtio-serial-pci
+    -chardev ringbuf,id=vs,logfile=serial0,logappend=on
+    -device virtserialport,chardev=vs,name=org.openqa.serial
+  WORKER_CLASS: "openqaworker-arm22,qemu_aarch64"
+  WIN_VERSION: "%VERSION%"
+  YAML_SCHEDULE: "schedule/wsl/install/create_windows_image.yaml"
+
 defaults:
   x86_64:
     machine: windows_uefi_boot
+    priority: 50
+  aarch64:
+    machine: aarch64
     priority: 50
 
 products:
@@ -30,6 +61,10 @@ products:
     flavor: DVD
     version: 10
   windows-11-DVD-x86_64:
+    distri: windows
+    flavor: DVD
+    version: 11
+  windows-11-DVD-aarch64:
     distri: windows
     flavor: DVD
     version: 11
@@ -46,3 +81,9 @@ scenarios:
           testsuite: null
           settings:
             <<: *default_settings
+  aarch64:
+    windows-11-DVD-aarch64:
+      - windows_11:
+          testsuite: null
+          settings:
+            <<: *aarch64_settings
