@@ -14,18 +14,21 @@ defaults:
     settings:
       NO_INVESTIGATION: '1'
       NO_LLM_INVESTIGATION: '1'
+      QEMUCPUS: '2'
   i586:
     machine: 32bit
     priority: 60
     settings:
       NO_INVESTIGATION: '1'
       NO_LLM_INVESTIGATION: '1'
+      QEMUCPUS: '2'
   ppc64le:
     machine: ppc64le
     priority: 60
     settings:
       NO_INVESTIGATION: '1'
       NO_LLM_INVESTIGATION: '1'
+      QEMUCPUS: '2'
   s390x:
     machine: s390x-zVM-vswitch-l2
     priority: 60
@@ -40,12 +43,14 @@ defaults:
       MAX_JOB_TIME: '14400'
       NO_INVESTIGATION: '1'
       NO_LLM_INVESTIGATION: '1'
+      QEMUCPUS: '2'
   x86_64:
     machine: 64bit
     priority: 60
     settings:
       NO_INVESTIGATION: '1'
       NO_LLM_INVESTIGATION: '1'
+      QEMUCPUS: '2'
 products:
   opensuse-Tumbleweed-DVD-aarch64:
     distri: opensuse
