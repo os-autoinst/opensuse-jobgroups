@@ -33,18 +33,21 @@ defaults:
     settings:
       NO_INVESTIGATION: '1'
       NO_LLM_INVESTIGATION: '1'
+      QEMUCPUS: '2'
   aarch64:
     machine: aarch64
     priority: 50
     settings:
       NO_INVESTIGATION: '1'
       NO_LLM_INVESTIGATION: '1'
+      QEMUCPUS: '2'
   ppc64le:
     machine: ppc64le
     priority: 50
     settings:
       NO_INVESTIGATION: '1'
       NO_LLM_INVESTIGATION: '1'
+      QEMUCPUS: '2'
   s390x:
     machine: s390x-zVM-vswitch-l2
     priority: 50
@@ -59,6 +62,7 @@ defaults:
       INSTALL_KOTD: '1'
       NO_INVESTIGATION: '1'
       NO_LLM_INVESTIGATION: '1'
+      QEMUCPUS: '2'
 products:
   opensuse-Tumbleweed-KOTD-x86_64:
     distri: opensuse
