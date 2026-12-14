@@ -1609,11 +1609,6 @@ scenarios:
             QEMU_ENABLE_SMBD: '1'
             WSL2: '1'
             WSL_FIRSTBOOT: 'jeos'
-      - wsl2-main-25H2:
-          <<: *wsl2
-          settings:
-            <<: *wsl2_settings
-            HDD_1: 'windows-11-aarch64-25H2@win11_uefi_aarch64.qcow2'
       - wsl2-main-26H2:
           <<: *wsl2
           settings:
