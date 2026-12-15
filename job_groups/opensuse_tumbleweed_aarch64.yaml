@@ -764,12 +764,6 @@ scenarios:
             <<: *bci
             BCI_IMAGE_MARKER: golang_oldstable
             BCI_TEST_ENVS: all,metadata,go
-      - bci_nodejs_24_podman:
-          testsuite: null
-          settings:
-            <<: *bci
-            BCI_IMAGE_MARKER: nodejs_24
-            BCI_TEST_ENVS: all,node,metadata
       - bci_nodejs_26_podman:
           testsuite: null
           settings:
