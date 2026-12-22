@@ -829,8 +829,6 @@ scenarios:
             K3S_INSTALL_UPSTREAM: '1'
             CONTAINERS_UNTESTED_IMAGES: '1'
             CONTAINER_IMAGE_TO_TEST: registry.opensuse.org/opensuse/factory/totest/containers/opensuse/tumbleweed
-            POSTGRES_IP: 'ko.dmz-prg2.suse.org'
-            POSTGRES_PORT: '5444'
       ### BCI base images
       - bci_init_podman:
           testsuite: null
@@ -1871,9 +1869,6 @@ scenarios:
       - jeos:
           machine: 64bit_virtio
           priority: 48
-          settings:
-            POSTGRES_IP: 'ko.dmz-prg2.suse.org'
-            POSTGRES_PORT: '5444'
       - jeos-combustion:
           machine: 64bit_virtio
           settings:
