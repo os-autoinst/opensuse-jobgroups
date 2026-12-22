@@ -40,8 +40,6 @@ scenarios:
             K3S_INSTALL_UPSTREAM: '1'
             CONTAINERS_UNTESTED_IMAGES: '1'
             CONTAINER_IMAGE_TO_TEST: registry.opensuse.org/opensuse/factory/riscv/totest/containers/opensuse/tumbleweed
-            POSTGRES_IP: 'ko.dmz-prg2.suse.org'
-            POSTGRES_PORT: '5444'
     opensuse-Tumbleweed-JeOS-for-RISCV-riscv64:
       - jeos:
           settings:

@@ -644,8 +644,6 @@ scenarios:
             CONTAINERS_UNTESTED_IMAGES: '1'
             CONTAINER_IMAGE_TO_TEST: registry.opensuse.org/opensuse/factory/arm/totest/containers/opensuse/tumbleweed
             K3S_INSTALL_UPSTREAM: '1'
-            POSTGRES_IP: 'ko.dmz-prg2.suse.org'
-            POSTGRES_PORT: '5444'
             QEMUCPUS: '2'
       ### BCI base images
       - bci_init_podman:

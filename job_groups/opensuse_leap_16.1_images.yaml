@@ -199,8 +199,6 @@ scenarios:
             <<: [*x86_64_settings, *container_settings]
             HDD_1: 'opensuse-15.3-x86_64-20210906-4-textmode@64bit.qcow2'
             CONTAINERS_UNTESTED_IMAGES: '1'
-            POSTGRES_IP: 'ko.dmz-prg2.suse.org'
-            POSTGRES_PORT: '5444'
 
   aarch64:
     # Minimal-VM
@@ -287,8 +285,6 @@ scenarios:
             HDD_1: 'opensuse-15.3-aarch64-160.3-textmode@aarch64.qcow2'
             UEFI_PFLASH_VARS: 'opensuse-15.3-aarch64-160.3-textmode@aarch64-uefi-vars.qcow2'
             CONTAINERS_UNTESTED_IMAGES: '1'
-            POSTGRES_IP: 'ko.dmz-prg2.suse.org'
-            POSTGRES_PORT: '5444'
 
   ppc64le:
     opensuse-16.1-Container-Image-ppc64le:
